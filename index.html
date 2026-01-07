@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoPrime | Concesionaria</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>AutoPrime</h1>
+  <nav>
+  <button onclick="showPage('inicio')">Inicio</button>
+  <button onclick="showPage('info')">Información</button>
+  <button onclick="showPage('autos')">Vehículos</button>
+  <button onclick="showPage('compra')">Compra / Alquiler</button>
+</nav>
+  </nav>
+</header>
+
+<section id="inicio" class="active">
+  <div class="hero">
+    <div class="hero-text">
+      <h2>Conduce tus sueños con AutoPrime</h2>
+      <button class="btn-comprar" onclick="showPage('autos')">Ver Vehículos</button>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <<div class="historia">
+  <h2>Historia de AutoPrime</h2>
+  <p>
+    AutoPrime nació en el año 2025 como un proyecto familiar en Manta, Manabí, con la visión de ofrecer 
+    vehículos de calidad y un servicio transparente en la compra y alquiler de autos. 
+    Lo que comenzó como un pequeño local con apenas tres modelos disponibles, 
+    pronto se convirtió en una concesionaria reconocida por su compromiso con la confianza, 
+    la innovación y la atención personalizada. 
+    Hoy, AutoPrime es sinónimo de excelencia en el mercado automotriz ecuatoriano.
+  </p>
+</div>
+<div class="info-cuadros">
+  <div class="cuadro">
+    <h2>Misión</h2>
+    <p>
+      Brindar a nuestros clientes soluciones de movilidad seguras y confiables, ofreciendo vehículos de alta calidad y un servicio integral que combine innovación, transparencia y atención personalizada.
+    </p>
+  </div>
+
+  <div class="cuadro">
+    <h2>Visión</h2>
+    <p>
+      Ser la concesionaria líder en Ecuador, reconocida por su excelencia en servicio, su compromiso con la sostenibilidad y su capacidad de adaptarse a las nuevas tendencias del mercado automotriz, convirtiendo cada experiencia en un sueño cumplido.
+    </p>
+  </div>
+</div>
+</section>
+
+<section id="autos">
+  <h2>Vehículos Disponibles</h2>
+  <div class="cars">
+
+    <div class="car-card">
+      <img src="https://th.bing.com/th/id/R.9873df746f9e7248f9a3f081426451b1?rik=DtcKqvW6CsZXAg&pid=ImgRaw&r=0">
+      <div>
+        <h3>Toyota Corolla</h3>
+        <p>Precio: $18,000</p>
+        <p>Alquiler: $45/día</p>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.ttLhGw9BDzXt8B8vYBFoOgHaEL?cb=ucfimg2&ucfimg=1&w=700&h=395&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <div>
+        <h3>Chevrolet Camaro</h3>
+        <p>Precio: $32,000</p>
+        <p>Alquiler: $90/día</p>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://4.bp.blogspot.com/-_NKptvjij9k/WxceIh4dBuI/AAAAAAACt_o/FLL6zFHSVXMugnW-oyyJ4cG71Hb_bDaawCLcBGAs/s1600/bmw-x5-autoblog-uruguay-2019-0km%2B%25281%2529.jpg">
+      <div>
+        <h3>BMW X5</h3>
+        <p>Precio: $45,000</p>
+        <p>Alquiler: $120/día</p>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.2G5ii9WEf5hyIihMuflhxwHaE8?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <div>
+        <h3>Hyuandai Santa Fe</h3>
+        <p>Precio: $40,000</p>
+        <p>Alquiler: $100/día</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="compra">
+  <h2>Formulario de Compra / Alquiler</h2>
+
+  <form onsubmit="event.preventDefault(); validarFormulario();">
+    <input type="text" placeholder="Nombre completo" required>
+    <input type="email" placeholder="Correo electrónico" required>
+    <input 
+  type="tel"
+  id="telefono"
+  placeholder="Teléfono (10 dígitos)"
+  pattern="[0-9]{10}"
+  title="Ingrese un número de teléfono válido de 10 dígitos"
+  required
+/>
+
+
+    <select required>
+      <option value="">Seleccione un vehículo</option>
+      <option>Toyota Corolla</option>
+      <option>Chevrolet Camaro</option>
+      <option>BMW X5</option>
+      <option>Hyundai Santa Fe</option>
+    </select>
+
+    <select required>
+      <option value="">Tipo de operación</option>
+      <option>Compra</option>
+      <option>Alquiler</option>
+    </select>
+
+    <select id="metodoPago" required onchange="mostrarCamposTarjeta()">
+  <option value="">Seleccione método de pago</option>
+  <option value="efectivo">Efectivo</option>
+  <option value="debito">Tarjeta de débito</option>
+  <option value="credito">Tarjeta de crédito</option>
+</select>
+
+<div id="datosTarjeta" style="display:none;">
+  <input 
+    type="text"
+    id="numeroTarjeta"
+    placeholder="Número de tarjeta (16 dígitos)"
+    pattern="[0-9]{16}"
+  >
+
+  <input 
+    type="text"
+    id="nombreTarjeta"
+    placeholder="Nombre en la tarjeta"
+  >
+
+  <input 
+    type="text"
+    id="fechaVencimiento"
+    placeholder="MM/AA"
+    pattern="(0[1-9]|1[0-2])\/[0-9]{2}"
+  >
+
+  <input 
+    type="text"
+    id="cvv"
+    placeholder="CVV"
+    pattern="[0-9]{3}"
+  >
+</div>
+
+
+    <button type="submit">Enviar Solicitud</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2025 AutoPrime | Concesionaria Oficial</p>
+</footer>
+
+<!-- JavaScript -->
+<script src="javascript.js"></script>
+
+</body>
+</html>
+
